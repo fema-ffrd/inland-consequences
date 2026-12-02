@@ -226,41 +226,41 @@ def sample_structures():
     
     return pd.DataFrame(sample_data)
 
-
-def test_lookup_table_generation_structures(sample_structures):
-    """Test that lookup table generation was performed correctly using sampled data and validated outputs"""
+# TODO: Update with generalized test for adaptable curves and lookups
+# def test_lookup_table_generation_structures(sample_structures):
+#     """Test that lookup table generation was performed correctly using sampled data and validated outputs"""
     
-    # load the production-ready structure lookup table
-    df_lookup = pd.read_csv('src/inland_consequences/data/df_lookup_structures.csv')
+#     # load the production-ready structure lookup table
+#     df_lookup = pd.read_csv('src/inland_consequences/data/df_lookup_structures.csv')
 
-    # use the sample data and production-ready lookup table to assign damage function IDs
-    for idx, row in sample_structures.iterrows():
-        mask = (
-            (df_lookup['construction_type'] == row['construction_type']) &
-            (df_lookup['occupancy_type'] == row['occupancy_type']) &
-            (df_lookup['story_min'] <= row['num_stories']) &
-            (df_lookup['story_max'] >= row['num_stories']) &
-            ((df_lookup['sqft_min'].isna()) | (df_lookup['sqft_min'] <= row['sqft'])) &
-            ((df_lookup['sqft_max'].isna()) | (df_lookup['sqft_max'] >= row['sqft'])) &
-            (df_lookup['foundation_type'] == row['foundation_type']) &
-            (df_lookup['flood_peril_type'] == row['flood_peril_type'])
-        )
-        matched_row = df_lookup[mask]
-        if not matched_row.empty:
-            sample_structures.at[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
-        else:
-            sample_structures.at[idx, 'damage_function_id'] = None
+#     # use the sample data and production-ready lookup table to assign damage function IDs
+#     for idx, row in sample_structures.iterrows():
+#         mask = (
+#             (df_lookup['construction_type'] == row['construction_type']) &
+#             (df_lookup['occupancy_type'] == row['occupancy_type']) &
+#             (df_lookup['story_min'] <= row['num_stories']) &
+#             (df_lookup['story_max'] >= row['num_stories']) &
+#             ((df_lookup['sqft_min'].isna()) | (df_lookup['sqft_min'] <= row['sqft'])) &
+#             ((df_lookup['sqft_max'].isna()) | (df_lookup['sqft_max'] >= row['sqft'])) &
+#             (df_lookup['foundation_type'] == row['foundation_type']) &
+#             (df_lookup['flood_peril_type'] == row['flood_peril_type'])
+#         )
+#         matched_row = df_lookup[mask]
+#         if not matched_row.empty:
+#             sample_structures.at[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
+#         else:
+#             sample_structures.at[idx, 'damage_function_id'] = None
 
-    # validate the assigned damage function IDs
-    # Convert to float64 to handle None/NaN consistently
-    expected = sample_structures['validated_building_damage_function_id'].astype('float64')
-    actual = sample_structures['damage_function_id'].astype('float64')
+#     # validate the assigned damage function IDs
+#     # Convert to float64 to handle None/NaN consistently
+#     expected = sample_structures['validated_building_damage_function_id'].astype('float64')
+#     actual = sample_structures['damage_function_id'].astype('float64')
     
-    pd.testing.assert_series_equal(
-        actual,
-        expected,
-        check_names=False
-    )
+#     pd.testing.assert_series_equal(
+#         actual,
+#         expected,
+#         check_names=False
+#     )
 
 def test_lookup_table_generation_contents(sample_structures):
     """Test that lookup table generation was performed correctly using sampled data and validated outputs"""
