@@ -3,7 +3,6 @@ import geopandas as gpd
 import pandas as pd
 
 import types
-import pytest
 
 from sphere.flood.single_value_reader import SingleValueRaster
 

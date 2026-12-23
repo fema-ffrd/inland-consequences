@@ -432,20 +432,6 @@ class FloodResultsAggregator:
         breakdown_group = "".join(f", b.{f}" for f in breakdown)
 
         rps = self.get_return_periods()
-        loss_cols = ",\n".join(
-            f"    SUM(cx.ratio * COALESCE("
-            f"(SELECT {loss_metric} FROM losses WHERE id = b.id AND return_period = {rp})"
-            f", 0)) AS loss_rp{rp}"
-            for rp in rps
-        )
-        ratio_cols = ",\n".join(
-            f"    ROUND(SUM(cx.ratio * COALESCE("
-            f"(SELECT {loss_metric} FROM losses WHERE id = b.id AND return_period = {rp})"
-            f", 0)) / NULLIF(SUM(cx.ratio * b.building_cost), 0) * 1000000.0, 2)"
-            f" AS loss_ratio_rp{rp}"
-            for rp in rps
-        )
-
         sql = f"""
         WITH base AS (
             SELECT

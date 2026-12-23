@@ -2,7 +2,6 @@ from typing import Dict, Optional, List
 import json
 from importlib.resources import files
 import geopandas as gpd
-import pandas as pd
 
 from sphere.core.schemas.buildings import Buildings
 

@@ -19,18 +19,17 @@ from __future__ import annotations
 
 import argparse
 import os
-import sys
 from typing import List
 
 try:
     import pandas as pd
-except Exception as e:  # pragma: no cover - helpful error message
+except Exception:  # pragma: no cover - helpful error message
     print("Missing dependency 'pandas'. Install with: pip install pandas")
     raise
 
 try:
     import pyodbc
-except Exception as e:  # pragma: no cover
+except Exception:  # pragma: no cover
     print("Missing dependency 'pyodbc'. Install with: pip install pyodbc")
     raise
 

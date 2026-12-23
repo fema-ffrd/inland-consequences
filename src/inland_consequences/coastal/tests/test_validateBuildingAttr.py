@@ -25,4 +25,4 @@ def test_validateBuildingAttr():
     test_intab = test_intab.rename(columns=name_dict)
 
     ret = lib.validateBuildingAttr(test_inputs_obj, test_intab)
-    assert ret.eq(correct_output_tab).all().all() == True
+    assert ret.eq(correct_output_tab).all().all()

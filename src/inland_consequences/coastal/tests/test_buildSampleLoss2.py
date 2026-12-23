@@ -1,7 +1,6 @@
 from inland_consequences.coastal import _pfracoastal_lib
 import pandas as pd
 import geopandas as gpd
-import numpy as np
 import pytest
 from os import path
 
@@ -32,7 +31,7 @@ def buildSampledLoss2_output(inputs):
         cur_FBtab0_file_name = f"BID_{'0'*(6-len(str(bid)))}{bid}.csv"
         try:
             cur_FBtab0_df = pd.read_csv(path.join(csv_dir, cur_FBtab0_file_name))
-        except:
+        except Exception:
             continue
         MCLossTab = lib.buildSampledLoss2(cur_FBtab0_df, pvals_df)
         

@@ -1,7 +1,6 @@
 import os
 import sys
 import pytest
-import numpy as np
 
 # Get the path of the current directory's parent
 parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
