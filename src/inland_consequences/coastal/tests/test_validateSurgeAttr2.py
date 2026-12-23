@@ -1,7 +1,6 @@
 import os
 import sys
 import pytest
-import numpy as np
 
 # Get the path of the current directory's parent
 parent_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,10 +19,10 @@ def get_comparison_data() -> dict:
     
     src_data_dict = {
         'src_data': {
-            'surgeA':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_surgeA_results.csv"), float_precision='round_trip'),
-            'surgeB':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_surgeB_results.csv"), float_precision='round_trip'),
-            'waveA':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_waveA_results.csv"), float_precision='round_trip'),
-            'waveB':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_waveB_results.csv"), float_precision='round_trip'),
+            'surgeA':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_surgeA_results.csv")),
+            'surgeB':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_surgeB_results.csv")),
+            'waveA':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_waveA_results.csv")),
+            'waveB':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/formatSurge_waveB_results.csv")),
         },
         'dbf_path':{
             'surgeA':path.join(working_dir,"_data/TEST_CALC/input/Calc_SWL_BE_sample.dbf"),

@@ -162,9 +162,8 @@ class HazusFloodAnalysis:
         return lookup_df
 
     def _vectorized_debris_calculation(self):
-        # Get building GeoDataFrame and the fields reference.
+        # Get building GeoDataFrame.
         gdf = self.buildings.gdf
-        fields = self.buildings.fields
 
         # Work on a copy of the debris lookup DataFrame.
         debris_lookup_df = self.debris
@@ -229,7 +228,9 @@ class HazusFloodAnalysis:
             gdf.loc[mask, 'depth_offset'] = depth_offsets
 
         # Clean up and compute debris columns
-        gdf.drop(columns=['FoundType', 'merge_key'], inplace=True)
+        # Delete in place: gdf is self.buildings.gdf.
+        del gdf['FoundType']
+        del gdf['merge_key']
         self.buildings.debris_finish = self.buildings.area * gdf["FinishWt"] / 1000
         self.buildings.debris_foundation = self.buildings.area * gdf["FoundationWt"] / 1000
         self.buildings.debris_structure = self.buildings.area * gdf["StructureWt"] / 1000
@@ -245,7 +246,6 @@ class HazusFloodAnalysis:
         Matches based on building occupancy_type and depth_in_structure.
         """
         gdf = self.buildings.gdf
-        fields = self.buildings.fields
         restor_df = self.restoration
 
         # Group the restoration lookup for interval matching

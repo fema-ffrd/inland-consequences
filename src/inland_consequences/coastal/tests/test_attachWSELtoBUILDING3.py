@@ -1,9 +1,8 @@
-from inland_consequences.coastal import _pfracoastal_lib, pfracoastal
+from inland_consequences.coastal import _pfracoastal_lib
 from os import path
 import geopandas as gpd
 import pandas as pd
 from scipy.stats import norm
-import numpy as np
 import pytest
 
 @pytest.fixture

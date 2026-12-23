@@ -35,7 +35,6 @@ def get_return_periods(db_path: str) -> list[int]:
     Returns:
         List of return periods sorted in ascending order
     """
-    import duckdb
     from utilities.sql_builder import get_return_periods_from_db
     
     return get_return_periods_from_db(db_path)
@@ -279,7 +278,7 @@ def get_database_summary(db_path: str) -> dict:
             try:
                 count = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
                 summary[f'{table}_count'] = count
-            except:
+            except Exception:
                 summary[f'{table}_count'] = 'Error querying'
         
         # Get return periods
@@ -288,7 +287,7 @@ def get_database_summary(db_path: str) -> dict:
                 "SELECT DISTINCT return_period FROM losses ORDER BY return_period"
             ).fetchall()
             summary['return_periods'] = [int(r[0]) for r in rps]
-        except:
+        except Exception:
             summary['return_periods'] = 'Error querying losses table'
         
         return summary

@@ -18,22 +18,22 @@ def test_buildBldgFloodDepthTable6():
     csv_dict = {
         '1':{
             'Input': {
-                'prep_attr_map':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_prep_attr_map_INPUT_1.csv"), float_precision='round_trip'),
-                'this_bldg_attr':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_this_bldg_attr_INPUT_1.csv"), float_precision='round_trip'),
-                'bldg_ddf_lut':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_bldg_ddf_lut_INPUT_1.csv"), float_precision='round_trip')
+                'prep_attr_map':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_prep_attr_map_INPUT_1.csv")),
+                'this_bldg_attr':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_this_bldg_attr_INPUT_1.csv")),
+                'bldg_ddf_lut':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_bldg_ddf_lut_INPUT_1.csv"))
             },
             'Output': {
-                'out_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/buildBldgFloodDepthTable6_OUTPUT_1.csv"), float_precision='round_trip')
+                'out_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/buildBldgFloodDepthTable6_OUTPUT_1.csv"))
             }
         },
         '3':{
             'Input': {
-                'prep_attr_map':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_prep_attr_map_INPUT_3.csv"), float_precision='round_trip'),
-                'this_bldg_attr':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_this_bldg_attr_INPUT_3.csv"), float_precision='round_trip'),
-                'bldg_ddf_lut':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_bldg_ddf_lut_INPUT_3.csv"), float_precision='round_trip')
+                'prep_attr_map':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_prep_attr_map_INPUT_3.csv")),
+                'this_bldg_attr':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_this_bldg_attr_INPUT_3.csv")),
+                'bldg_ddf_lut':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/buildBldgFloodDepthTable6_bldg_ddf_lut_INPUT_3.csv"))
             },
             'Output':{
-                'out_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/buildBldgFloodDepthTable6_OUTPUT_3.csv"), float_precision='round_trip')
+                'out_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/buildBldgFloodDepthTable6_OUTPUT_3.csv"))
             }
         }
     }

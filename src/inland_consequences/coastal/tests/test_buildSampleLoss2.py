@@ -1,7 +1,6 @@
 from inland_consequences.coastal import _pfracoastal_lib
 import pandas as pd
 import geopandas as gpd
-import numpy as np
 import pytest
 from os import path
 
@@ -32,7 +31,7 @@ def buildSampledLoss2_output(inputs):
         cur_FBtab0_file_name = f"BID_{'0'*(6-len(str(bid)))}{bid}.csv"
         try:
             cur_FBtab0_df = pd.read_csv(path.join(csv_dir, cur_FBtab0_file_name))
-        except:
+        except Exception:
             continue
         MCLossTab = lib.buildSampledLoss2(cur_FBtab0_df, pvals_df)
         
@@ -78,7 +77,7 @@ def postprocessing_results(inputs, buildSampledLoss2_output):
 	# field names hard-coded in runMC_AALU_x
     join_tab = base_tab.join(buildSampledLoss2_output.set_index("BID"), on="BID", how="left").sort_values(by="ANLYS", axis=0)
     join_tab.loc[join_tab.query("A==1").index.to_list(), "ANLYS"] = 1
-    join_tab.drop(columns=join_tab.columns.to_list()[-1], inplace=True)
+    join_tab = join_tab.drop(columns=join_tab.columns.to_list()[-1])
 
     # replace NAs
     join_tab.iloc[join_tab["BAAL"].isna().to_list(), join_tab.columns.get_loc("BAAL")] = 0

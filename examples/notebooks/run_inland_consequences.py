@@ -12,7 +12,6 @@ def _():
     import time
     import geopandas as gpd
     import pandas as pd
-    import numpy as np
     import duckdb
     from pathlib import Path
 
@@ -29,7 +28,6 @@ def _():
     from lonboard import Map, ScatterplotLayer
     from lonboard.colormap import apply_continuous_cmap
     from matplotlib.colors import LinearSegmentedColormap
-    import matplotlib.pyplot as plt
     import altair as alt
 
     return (
@@ -39,6 +37,7 @@ def _():
         Map,
         MillimanBuildings,
         NsiBuildings,
+        Path,
         RasterCollection,
         ScatterplotLayer,
         SingleValueRaster,
@@ -109,7 +108,6 @@ def _(mo):
 def _(mo, os):
     # Get default paths — data lives in examples/ (one level up from notebooks/)
     default_data_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    default_output_path = os.path.join(os.path.dirname(default_data_path), 'outputs')
 
     output_dir_input = mo.ui.file_browser(
         initial_path = default_data_path,
@@ -522,6 +520,7 @@ def _(
     InlandFloodVulnerability,
     MillimanBuildings,
     NsiBuildings,
+    Path,
     RasterCollection,
     SingleValueRaster,
     building_file,
@@ -532,6 +531,7 @@ def _(
     inv_uncert_multiselect,
     mo,
     os,
+    pd,
     raster_config,
     return_periods_list,
     run_button,
@@ -611,7 +611,7 @@ def _(
         analysis_results["vuln_time"] = time.perf_counter() - step_start
 
     # Step 4: Run analysis
-    with mo.status.spinner(title="Running flood loss analysis...") as spinner:
+    with mo.status.spinner(title="Running flood loss analysis..."):
         step_start = time.perf_counter()
 
         analysis = InlandFloodAnalysis(
@@ -1242,12 +1242,12 @@ def _(
                         _export_status = mo.callout(mo.md(msg), kind="success")
                     else:
                         _export_status = mo.callout(
-                            mo.md(f"❌ **Export failed**: No valid coordinates found for geopackage export"),
+                            mo.md("❌ **Export failed**: No valid coordinates found for geopackage export"),
                             kind="danger"
                         )
                 else:
                     _export_status = mo.callout(
-                        mo.md(f"❌ **Export failed**: Geopackage requires geometry. Enable 'Include Geometry' and ensure coordinates are available."),
+                        mo.md("❌ **Export failed**: Geopackage requires geometry. Enable 'Include Geometry' and ensure coordinates are available."),
                         kind="danger"
                     )
 

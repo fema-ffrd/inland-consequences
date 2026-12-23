@@ -30,7 +30,6 @@ def _imports():
     import numpy as np
     import pandas as pd
     import pygris
-    from great_tables import GT, loc, style
     from lonboard.colormap import apply_continuous_cmap
 
     sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
@@ -207,7 +206,6 @@ def _agg_data(
         geography=_geo_level,
         breakdown=[],
     )
-    return_periods = _agg.get_return_periods()
     _conn.close()
 
     # --- Geometry fetch helpers ---

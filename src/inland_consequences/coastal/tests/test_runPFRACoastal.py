@@ -1,20 +1,16 @@
-from inland_consequences.coastal import _pfracoastal_lib, pfracoastal
+from inland_consequences.coastal import pfracoastal
 import pytest
-from os import path, listdir, mkdir
-import pandas as pd
+from os import path, listdir
 import geopandas as gpd
 import numpy as np
 import rasterio
 
-@pytest.fixture
-def inputs_obj():
+@pytest.fixture(scope="module")
+def inputs_obj(tmp_path_factory):
     test_use_out_csv = True
     test_use_heatmap = True
     test_proj_prefix = 'TEST'
-    output_dir = path.join(path.abspath(path.dirname(__file__)), "_data", "run_PFRACoastal_output")
-
-    if not path.exists(output_dir):
-        mkdir(output_dir)
+    output_dir = str(tmp_path_factory.mktemp("run_PFRACoastal_output"))
 
     test_data_dir = path.join(path.abspath(path.dirname(__file__)), "_data", "TEST_CALC", "input")
     in_bldgs = path.join(test_data_dir, "Calc_bldg_sample.shp")
@@ -61,13 +57,17 @@ def test_datasets():
     return path_dict
 
 
-def test_runPFRACoastal(inputs_obj):
+@pytest.fixture(scope="module")
+def pfra_run(inputs_obj):
     pfra = pfracoastal.PFRACoastal()
-    ret = pfra.runPFRACoastal(inputs_obj)
-    assert ret is None
+    return pfra.runPFRACoastal(inputs_obj)
 
 
-def test_verify_log(inputs_obj):
+def test_runPFRACoastal(pfra_run):
+    assert pfra_run is None
+
+
+def test_verify_log(pfra_run, inputs_obj):
     output_log_path = inputs_obj.blabfile
     if inputs_obj.blabfile != '' and inputs_obj.blabber:
         exists_chk = path.exists(output_log_path)
@@ -79,7 +79,7 @@ def test_verify_log(inputs_obj):
     assert all(chks_list)
 
 
-def test_verify_buildings_shp(inputs_obj, test_datasets):
+def test_verify_buildings_shp(pfra_run, inputs_obj, test_datasets):
     output_data_path = path.join(inputs_obj.out_shp_path, f"{inputs_obj.proj_prefix}_BUILDINGS.shp")
     test_data_path = test_datasets[path.basename(output_data_path).split('_')[-1]]
 
@@ -93,7 +93,7 @@ def test_verify_buildings_shp(inputs_obj, test_datasets):
     assert chk
 
 
-def test_verify_wse_shp(inputs_obj, test_datasets):
+def test_verify_wse_shp(pfra_run, inputs_obj, test_datasets):
     output_data_path = path.join(inputs_obj.out_shp_path, f"{inputs_obj.proj_prefix}_WSE.shp")
     test_data_path = test_datasets[path.basename(output_data_path).split('_')[-1]]
 
@@ -107,7 +107,7 @@ def test_verify_wse_shp(inputs_obj, test_datasets):
     assert chk
 
 
-def test_verify_wav_shp(inputs_obj, test_datasets):
+def test_verify_wav_shp(pfra_run, inputs_obj, test_datasets):
     output_data_path = path.join(inputs_obj.out_shp_path, f"{inputs_obj.proj_prefix}_WAV.shp")
     test_data_path = test_datasets[path.basename(output_data_path).split('_')[-1]]
 
@@ -121,7 +121,7 @@ def test_verify_wav_shp(inputs_obj, test_datasets):
     assert chk
 
 
-def test_verify_prep_shp(inputs_obj, test_datasets):
+def test_verify_prep_shp(pfra_run, inputs_obj, test_datasets):
     output_data_path = path.join(inputs_obj.out_shp_path, f"{inputs_obj.proj_prefix}_PREP.shp")
     test_data_path = test_datasets[path.basename(output_data_path).split('_')[-1]]
 
@@ -135,7 +135,7 @@ def test_verify_prep_shp(inputs_obj, test_datasets):
     assert chk
 
 
-def test_verify_loss_tab_folder(inputs_obj, test_datasets):
+def test_verify_loss_tab_folder(pfra_run, inputs_obj, test_datasets):
     output_tab_folder = path.join(inputs_obj.out_shp_path, "TAB")
     test_tab_folder = test_datasets[path.basename(output_tab_folder).split('_')[-1]]
 
@@ -151,7 +151,7 @@ def test_verify_loss_tab_folder(inputs_obj, test_datasets):
     assert all(chks_list)
 
 
-def test_verify_results_shp(inputs_obj, test_datasets):
+def test_verify_results_shp(pfra_run, inputs_obj, test_datasets):
     output_data_path = path.join(inputs_obj.out_shp_path, f"{inputs_obj.proj_prefix}_RESULTS.shp")
     test_data_path = test_datasets[path.basename(output_data_path).split('_')[-1]]
 
@@ -164,7 +164,7 @@ def test_verify_results_shp(inputs_obj, test_datasets):
     assert chk
 
 
-def test_verify_heatmap_tif(inputs_obj, test_datasets):
+def test_verify_heatmap_tif(pfra_run, inputs_obj, test_datasets):
     if inputs_obj.use_heatmap:
         output_data_path = path.join(inputs_obj.out_shp_path, f"{inputs_obj.proj_prefix}_{inputs_obj.hm_name}.tif")
         test_data_path = test_datasets['heatmap.tif']
@@ -174,13 +174,13 @@ def test_verify_heatmap_tif(inputs_obj, test_datasets):
 
         with rasterio.open(output_data_path, 'r') as ras:
             output_hm_vals = ras.read(1)
-            output_hm_ul_xy = ras.transform * (0,0)
-            output_hm_lr_xy = ras.transform * (ras.width, ras.height)
+            output_hm_ul_xy = ras.transform @ (0,0)
+            output_hm_lr_xy = ras.transform @ (ras.width, ras.height)
         
         with rasterio.open(test_data_path, 'r') as ras:
             test_hm_vals = ras.read(1)
-            test_hm_ul_xy = ras.transform * (0,0)
-            test_hm_lr_xy = ras.transform * (ras.width, ras.height)
+            test_hm_ul_xy = ras.transform @ (0,0)
+            test_hm_lr_xy = ras.transform @ (ras.width, ras.height)
         
         ul_xy_chk = output_hm_ul_xy == test_hm_ul_xy
         lr_xy_chk = output_hm_lr_xy == test_hm_lr_xy

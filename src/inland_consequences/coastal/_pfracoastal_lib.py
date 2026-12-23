@@ -1,15 +1,11 @@
-import rasterio
 import geopandas as gpd
 import pandas as pd
 import numpy as np
 import scipy
 import logging
-import typing
-import multiprocessing
 from scipy.stats import norm
 import math
 import os
-import csv
 from re import sub
 import sys
 
@@ -213,7 +209,7 @@ class _PFRACoastal_Lib:
         nn_res['rowid'] = list(range(nn_dist.shape[0]))
         
         #get rowids for the three min distances
-        nn_res.sort_values(by='NN.dist', axis=0, inplace=True)
+        nn_res = nn_res.sort_values(by='NN.dist', axis=0)
         return nn_res.head(x)
     
     ####################
@@ -281,7 +277,7 @@ class _PFRACoastal_Lib:
         self.write_log(".validate buildings.")
         try:
             b_tab = self.validateBuildingAttr(inputs, b_tab)
-        except:
+        except Exception:
             cond = sys.exc_info()[1]
             self.write_log(f"Critical Error validating shapefile, {inputs.bldg_path}")
             self.write_log("Here's the original error message:")

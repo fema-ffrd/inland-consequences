@@ -1,4 +1,4 @@
-from typing import Dict, Any
+from typing import Dict
 import geopandas as gpd
 import pandas as pd
 from sphere.core.schemas.field_mapping import FieldMapping

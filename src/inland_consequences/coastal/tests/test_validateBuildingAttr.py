@@ -22,7 +22,7 @@ def test_validateBuildingAttr():
 
     # rename columns
     name_dict = {in_name:out_name for in_name,out_name in list(zip(test_inputs_obj.bldg_attr_map["IN"].to_list(), test_inputs_obj.bldg_attr_map["OUT"].to_list()))}
-    test_intab.rename(columns=name_dict, inplace=True)
+    test_intab = test_intab.rename(columns=name_dict)
 
     ret = lib.validateBuildingAttr(test_inputs_obj, test_intab)
-    assert ret.eq(correct_output_tab).all().all() == True
+    assert ret.eq(correct_output_tab).all().all()

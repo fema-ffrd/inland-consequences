@@ -104,7 +104,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _():
-    mo.md(rf"""
+    mo.md(r"""
     Note: All of the spatial datasets (buildings, surge, and wave) must be ESRI shapefiles in the same Coordinated Reference System (CRS) that uses U.S. feet as its linear unit.
 
     See the project documentation for more information.
@@ -132,7 +132,7 @@ def _():
 
 @app.cell(hide_code=True)
 def _():
-    mo.md(rf"""
+    mo.md(r"""
     ### Surge & Wave
     """)
     return
