@@ -70,11 +70,11 @@ def test_calcKernelDensity(make_test_heatmap):
     correct_heatmap_tif = path.join(root_dir, test_data_dir, "Test1_heatmap.tif")
 
     with rasterio.open(correct_heatmap_tif, 'r', driver="GTiff") as correct_hm:
-        correct_hm_ul_xy = correct_hm.transform * (0,0)
+        correct_hm_ul_xy = correct_hm.transform @ (0,0)
         correct_hm_vals = correct_hm.read(1)
 
     with rasterio.open(make_test_heatmap, 'r', driver="GTiff") as test_hm:
-        test_hm_ul_xy = test_hm.transform * (0,0)
+        test_hm_ul_xy = test_hm.transform @ (0,0)
         test_hm_vals = test_hm.read(1)
 
     ul_check = correct_hm_ul_xy == test_hm_ul_xy

@@ -635,7 +635,7 @@ class PFRACoastal:
                 current_cols = [c for c in PWAVERR_DF.columns.to_list()]
                 new_cols = WVERR_attr_map['OUT'].tolist()
                 new_cols = {old: new for old, new in zip(current_cols, new_cols)}
-                PWAVERR_DF.rename(columns=new_cols, inplace=True)
+                PWAVERR_DF = PWAVERR_DF.rename(columns=new_cols)
                 
                 minus_tab = PWAVERR_DF.copy()
                 tempcols = PWAVERR_DF.columns.get_indexer([col for col in PWAVERR_DF.columns.to_list() if col.startswith("w")])
@@ -854,7 +854,7 @@ class PFRACoastal:
         WAV_tab = WV_SPDF.drop('geometry', axis=1)
         
         full_tab = WSE_tab.join(WAV_tab.loc[:,["BID"]+WV_attr_map.query("DESC=='wave height'")["OUT"].to_list()+WVERR_attr_map.query("DESC=='wave error'")["OUT"].to_list()].set_index("BID"), on="BID", how='left')
-        full_tab.sort_values(by="BID", inplace=True)
+        full_tab = full_tab.sort_values(by="BID")
         shp_geom = BUILDING_SPDF.geometry
         shp_proj = BUILDING_SPDF.crs
         FULL_SPDF = gpd.GeoDataFrame(data=full_tab, geometry=shp_geom, crs=shp_proj)
@@ -903,9 +903,9 @@ class PFRACoastal:
         prep_tab = bldgred_tab.join(VAL_tab.loc[:,wse_attr_map.query("PREP==1")["OUT"].to_list()].set_index("BID"), on="BID", how='left')
         
         # sort to ensure proper order with VAL.SPDF@coords, then remove any extra field
-        prep_tab.sort_values("sort",inplace=True)
-        prep_tab.reset_index(inplace=True, drop=True)
-        prep_tab.drop(columns=["sort"], inplace=True)
+        prep_tab = prep_tab.sort_values("sort")
+        prep_tab = prep_tab.reset_index(drop=True)
+        prep_tab = prep_tab.drop(columns=["sort"])
 
         # make sure all values in DDFE are 0 
         # added because some values in DDFE kept being incorrectly set to null
@@ -947,7 +947,7 @@ class PFRACoastal:
         # load or create probabilities
         if inputs.use_stormsuite:
             lib.write_log("Loading pre-defined storm suite...")
-            pvals = pd.read_csv(inputs.storm_csv, float_precision="round_trip")
+            pvals = pd.read_csv(inputs.storm_csv)
             inputs.mc_n = pvals.shape[0]
             lib.write_log("Storm suite hard bounds:  not defined")
         else:
@@ -1006,7 +1006,7 @@ class PFRACoastal:
         join_tab = base_tab.join(building_summary.set_index("BID"), on="BID", how="left").sort_values("ANLYS")
         join_tab.loc[:,"ANLYS"] = 0
         join_tab.iloc[join_tab["A"].eq(1).to_list(), join_tab.columns.get_loc("ANLYS")] = 1
-        join_tab.drop(columns=join_tab.columns.to_list()[-1], inplace=True)
+        join_tab = join_tab.drop(columns=join_tab.columns.to_list()[-1])
 
         # replace NAs
         join_tab.iloc[join_tab["BAAL"].isna().to_list(), join_tab.columns.get_loc("BAAL")] = 0
@@ -1083,7 +1083,7 @@ class PFRACoastal:
             # create an empty results matrix to store kde calculations
             kde_mat = np.zeros(shape=X.shape).astype("float32")
             out_hm_path = os.path.join(inputs.out_shp_path, f"{inputs.proj_prefix}_{inputs.hm_name}.tif")
-            hm_transform = rasterio.transform.Affine.translation(gridx, gridy) * rasterio.transform.Affine.scale(inputs.hm_resolution, -inputs.hm_resolution)
+            hm_transform = rasterio.transform.Affine.translation(gridx, gridy) @ rasterio.transform.Affine.scale(inputs.hm_resolution, -inputs.hm_resolution)
             
             with rasterio.open(
                 out_hm_path,

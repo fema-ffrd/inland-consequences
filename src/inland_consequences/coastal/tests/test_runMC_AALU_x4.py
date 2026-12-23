@@ -51,7 +51,7 @@ def postprocessing_results(get_test_data, runMC_AALU_x4_output):
 	# field names hard-coded in runMC_AALU_x
     join_tab = base_tab.join(runMC_AALU_x4_output.set_index("BID"), on="BID", how="left").sort_values(by="ANLYS", axis=0)
     join_tab.loc[join_tab.query("A==1").index.to_list(), "ANLYS"] = 1
-    join_tab.drop(columns=join_tab.columns.to_list()[-1], inplace=True)
+    join_tab = join_tab.drop(columns=join_tab.columns.to_list()[-1])
 
     # replace NAs
     join_tab.iloc[join_tab["BAAL"].isna().to_list(), join_tab.columns.get_loc("BAAL")] = 0

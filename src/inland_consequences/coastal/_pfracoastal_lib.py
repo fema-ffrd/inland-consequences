@@ -213,7 +213,7 @@ class _PFRACoastal_Lib:
         nn_res['rowid'] = list(range(nn_dist.shape[0]))
         
         #get rowids for the three min distances
-        nn_res.sort_values(by='NN.dist', axis=0, inplace=True)
+        nn_res = nn_res.sort_values(by='NN.dist', axis=0)
         return nn_res.head(x)
     
     ####################

@@ -229,7 +229,9 @@ class HazusFloodAnalysis:
             gdf.loc[mask, 'depth_offset'] = depth_offsets
 
         # Clean up and compute debris columns
-        gdf.drop(columns=['FoundType', 'merge_key'], inplace=True)
+        # Delete in place: gdf is self.buildings.gdf.
+        del gdf['FoundType']
+        del gdf['merge_key']
         self.buildings.debris_finish = self.buildings.area * gdf["FinishWt"] / 1000
         self.buildings.debris_foundation = self.buildings.area * gdf["FoundationWt"] / 1000
         self.buildings.debris_structure = self.buildings.area * gdf["StructureWt"] / 1000

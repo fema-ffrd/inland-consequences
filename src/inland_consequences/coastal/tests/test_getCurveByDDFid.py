@@ -18,7 +18,7 @@ def test_data():
 
     repl_func = lambda x: "0" if x=="p0" else x.replace("p","+") if "p" in x else x.replace("m","-")
     rename_map = {col:repl_func(col) for col in results_df.columns.to_list()}
-    results_df.rename(columns=rename_map, inplace=True)
+    results_df = results_df.rename(columns=rename_map)
 
     return (ddf_lut_df, results_df)
 
