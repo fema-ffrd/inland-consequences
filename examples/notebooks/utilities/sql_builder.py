@@ -5,10 +5,9 @@ This module provides functions to dynamically build SQL queries for exporting
 analysis results. Uses Jinja2 templating to adapt to actual database schemas.
 """
 
-from typing import List, Dict, Optional, Tuple
+from typing import List, Tuple
 from pathlib import Path
 import duckdb
-from jinja2 import Template
 
 
 def get_return_periods_from_db(db_path: str) -> List[int]:
@@ -300,7 +299,7 @@ def export_wide_to_file(
     try:
         # Build and execute query
         sql = build_export_wide_sql(db_path, include_geometry=True)
-        print(f"Executing export_wide query...")
+        print("Executing export_wide query...")
         result = conn.execute(sql)
         
         # Write to file

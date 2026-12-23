@@ -1,7 +1,5 @@
 import pandas as pd
-import geopandas as gpd
 import pytest
-import numpy as np
 
 """Processes defined in the scripts folder have been used to generate machine-readable lookup tables 
 for damage functions based on Open-Hazus damage function tasks (a.k.a. Task4D). These tests validate

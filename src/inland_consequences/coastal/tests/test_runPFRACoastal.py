@@ -1,7 +1,6 @@
-from inland_consequences.coastal import _pfracoastal_lib, pfracoastal
+from inland_consequences.coastal import pfracoastal
 import pytest
 from os import path, listdir
-import pandas as pd
 import geopandas as gpd
 import numpy as np
 import rasterio

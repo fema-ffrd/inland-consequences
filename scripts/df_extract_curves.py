@@ -8,7 +8,6 @@ NOTE: This script will require a dependency not in the pyproject.toml: openpyxl
 """
 
 import pandas as pd
-from pandas.tests.test_downstream import df
 
 pd.set_option('display.max_columns', None)
 

@@ -3,7 +3,6 @@ import pandas as pd
 import pytest
 
 from inland_consequences.raster_collection import RasterCollection
-from inland_consequences.inland_flood_analysis import InlandFloodAnalysis
 from sphere.core.schemas.abstract_raster_reader import AbstractRasterReader
 
 

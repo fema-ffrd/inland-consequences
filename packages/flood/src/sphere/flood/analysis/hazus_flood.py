@@ -162,9 +162,8 @@ class HazusFloodAnalysis:
         return lookup_df
 
     def _vectorized_debris_calculation(self):
-        # Get building GeoDataFrame and the fields reference.
+        # Get building GeoDataFrame.
         gdf = self.buildings.gdf
-        fields = self.buildings.fields
 
         # Work on a copy of the debris lookup DataFrame.
         debris_lookup_df = self.debris
@@ -247,7 +246,6 @@ class HazusFloodAnalysis:
         Matches based on building occupancy_type and depth_in_structure.
         """
         gdf = self.buildings.gdf
-        fields = self.buildings.fields
         restor_df = self.restoration
 
         # Group the restoration lookup for interval matching

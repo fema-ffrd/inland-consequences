@@ -9,15 +9,12 @@ import numpy as np
 import pandas as pd
 import geopandas as gpd
 import pytest
-import duckdb
-from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from inland_consequences.nsi_buildings import NsiBuildings
 from inland_consequences.inland_flood_analysis import InlandFloodAnalysis
 from inland_consequences.raster_collection import RasterCollection
 from sphere.core.schemas.abstract_raster_reader import AbstractRasterReader
-from sphere.core.schemas.abstract_vulnerability_function import AbstractVulnerabilityFunction
 
 # tmp_path is a built-in pytest fixture for temporary directories.  
 # To create the duckdb files in a known location use: uv run pytest --basetemp=outputs

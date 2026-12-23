@@ -2,18 +2,15 @@ from typing import Dict, Any, Optional, Tuple, List
 from sphere.core.schemas.abstract_raster_reader import AbstractRasterReader
 from sphere.core.schemas.abstract_vulnerability_function import AbstractVulnerabilityFunction
 from .raster_collection import RasterCollection
-import inspect
 import logging
 import json
 import numpy as np
 import pandas as pd
-import geopandas as gpd
 import duckdb
 import pyarrow as pa
 from pathlib import Path
 from datetime import datetime
 import time
-import secrets
 try:
     from importlib.metadata import version as _pkg_version
 except ImportError:
@@ -661,35 +658,35 @@ class InlandFloodAnalysis:
 
         for table_name, csv_path in csv_files.items():
             df = pd.read_csv(csv_path)
-            arrow_table = pa.Table.from_pandas(df)
+            arrow_table = pa.Table.from_pandas(df)  # noqa: F841 - read by DuckDB SQL
             connection.execute(f"DROP TABLE IF EXISTS {table_name}")
             connection.execute(f"CREATE TABLE {table_name} AS SELECT * FROM arrow_table")
         
         df_structure = pd.read_csv(base_path / "df_structure.csv")
-        structure_arrow_table = pa.Table.from_pandas(df_structure)
+        structure_arrow_table = pa.Table.from_pandas(df_structure)  # noqa: F841 - read by DuckDB SQL
 
         # TODO: Not sure I like this implementation because of the repeated automated test.
         #   I feel like the parameterized tests should be handling this.
         connection.execute("DROP TABLE IF EXISTS ddf_structure")
-        connection.execute(f"CREATE TABLE ddf_structure AS SELECT * FROM structure_arrow_table")
+        connection.execute("CREATE TABLE ddf_structure AS SELECT * FROM structure_arrow_table")
 
         # Content damage curves (ft-style depth columns: ft12m, ft0_5, ft01, ...)
         df_contents_curves = pd.read_csv(base_path / "damage_curves_contents.csv")
         df_contents_curves = df_contents_curves.rename(columns={"DDF_ID": "ddf_id", "Originator Source": "comment"})
-        contents_curves_arrow = pa.Table.from_pandas(df_contents_curves)
+        contents_curves_arrow = pa.Table.from_pandas(df_contents_curves)  # noqa: F841 - read by DuckDB SQL
         connection.execute("DROP TABLE IF EXISTS ddf_contents")
         connection.execute("CREATE TABLE ddf_contents AS SELECT * FROM contents_curves_arrow")
 
         # Inventory damage curves (same ft-style format)
         df_inventory_curves = pd.read_csv(base_path / "damage_curves_inventory.csv")
         df_inventory_curves = df_inventory_curves.rename(columns={"DDF_ID": "ddf_id", "Originator Source": "comment"})
-        inventory_curves_arrow = pa.Table.from_pandas(df_inventory_curves)
+        inventory_curves_arrow = pa.Table.from_pandas(df_inventory_curves)  # noqa: F841 - read by DuckDB SQL
         connection.execute("DROP TABLE IF EXISTS ddf_inventory")
         connection.execute("CREATE TABLE ddf_inventory AS SELECT * FROM inventory_curves_arrow")
 
         # Economic income parameters for computing inventory cost when not provided
         df_econ = pd.read_csv(base_path / "econ_inc_parms.csv")
-        econ_arrow = pa.Table.from_pandas(df_econ)
+        econ_arrow = pa.Table.from_pandas(df_econ)  # noqa: F841 - read by DuckDB SQL
         connection.execute("DROP TABLE IF EXISTS econ_inc_parms")
         connection.execute("CREATE TABLE econ_inc_parms AS SELECT * FROM econ_arrow")
         
@@ -742,7 +739,7 @@ class InlandFloodAnalysis:
         hazard_df = hazard_df[hazard_df["depth"] > 0]
 
         # Load into DuckDB using pyarrow (pa.Table.from_pandas works with pandas DataFrame)
-        hazard_arrow = pa.Table.from_pandas(hazard_df)
+        hazard_arrow = pa.Table.from_pandas(hazard_df)  # noqa: F841 - read by DuckDB SQL
         connection.register("hazard_arrow", hazard_arrow)
         connection.execute("CREATE TABLE hazard AS SELECT * FROM hazard_arrow")
     
@@ -810,7 +807,7 @@ class InlandFloodAnalysis:
             base_path = Path(__file__).parent / "data"
             hz_factors_path = base_path / "hzSqFtFactors.csv"
             hz_factors_df = pd.read_csv(hz_factors_path)
-            hz_factors_arrow = pa.Table.from_pandas(hz_factors_df)
+            hz_factors_arrow = pa.Table.from_pandas(hz_factors_df)  # noqa: F841 - read by DuckDB SQL
             connection.execute("DROP TABLE IF EXISTS hz_sq_ft_factors")
             connection.execute("CREATE TABLE hz_sq_ft_factors AS SELECT * FROM hz_factors_arrow")
             

@@ -98,14 +98,10 @@ class SingleValueRaster(AbstractRasterReader):
         else:
             print(f"Warning: Raster has no CRS defined. Assuming coordinates match geometry CRS ({geometry.crs}). Results may be spatially incorrect if coordinate systems don't match.")
 
-        # Time coordinate extraction
-        coord_start = time.time()
         # Extract x and y coordinates as numpy arrays
         x_coords = np.array([pt.x for pt in geometry])
         y_coords = np.array([pt.y for pt in geometry])
         
-        # Time bounds checking
-        bounds_start = time.time()
         # Vectorized bounds check using numpy
         bounds = self.data.bounds
         in_bounds = ((x_coords >= bounds.left) & (x_coords <= bounds.right) & 
@@ -119,15 +115,12 @@ class SingleValueRaster(AbstractRasterReader):
             print(f"Total method execution time: {time.time() - start_time:.6f} seconds (all points out of bounds)")
             return result  # All points are out of bounds
         
-        # Time sampling and result processing
-        sampling_start = time.time()
         # Get indices of in-bounds points
         in_bounds_indices = np.where(in_bounds)[0]
         in_bounds_count = len(in_bounds_indices)
         
         try:
             # Create coordinates array for in-bounds points directly with numpy
-            stack_start = time.time()
             coords = np.column_stack((x_coords[in_bounds], y_coords[in_bounds]))
             
             # Sample the raster only for in-bounds coordinates
