@@ -2,6 +2,7 @@
 name = "inland-consequences"
 version = "0.1.0"
 description = "Inland Consequences Estimation Methodology"
+requires-python = ">=3.11"
 dependencies = [
   "mkdocs-material",
   "mkdocs-macros-plugin",
