@@ -32,15 +32,12 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install dependencies
-        run: uv sync --group dev
-
       - name: Build wheel
         run: uv build --wheel
 
       - name: Check wheel version matches tag
         run: |
-          uv run --no-sync python - <<'PY'
+          uv run --no-project --with packaging python - <<'PY'
           import glob, os
           from packaging.version import Version
           wheels = glob.glob("dist/*.whl")
@@ -50,6 +47,9 @@ jobs:
           assert built == tag, f"wheel version {built} does not match tag {tag}"
           print(f"wheel version {built} matches tag")
           PY
+
+      - name: Install dependencies
+        run: uv sync --locked --group dev
 
       - name: Run tests
         run: uv run pytest
