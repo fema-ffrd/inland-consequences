@@ -35,9 +35,6 @@ jobs:
       - name: Install dependencies
         run: uv sync --group dev
 
-      - name: Run tests
-        run: uv run pytest
-
       - name: Build wheel
         run: uv build --wheel
 
@@ -53,6 +50,9 @@ jobs:
           assert built == tag, f"wheel version {built} does not match tag {tag}"
           print(f"wheel version {built} matches tag")
           PY
+
+      - name: Run tests
+        run: uv run pytest
 
       - name: Upload wheel
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
