@@ -83,13 +83,13 @@ def pre_processing_results(inputs_obj):
     wv_fields = wv_attr_map.query("DESC == 'wave height'").loc[:,'OUT'].to_list()
     wverr_fields = wverr_attr_map.query("DESC == 'wave error'").loc[:,'OUT'].to_list()
 
-    full_tab = wse_tab.join(wav_tab.loc[:, ["BID"]+wv_fields+wverr_fields], on="BID", how="left", lsuffix="_wse", rsuffix='_wav')
+    full_tab = wse_tab.merge(wav_tab.loc[:, ["BID"]+wv_fields+wverr_fields], left_on="BID", right_index=True, how="left", suffixes=("_wse", "_wav"))
     full_tab = full_tab.drop(columns=['BID_wse', 'BID_wav']).sort_values("BID")
 
     full_gdf = gpd.GeoDataFrame(data=full_tab, geometry=bldg_geom, crs=bldg_gdf_crs)
 
     # select previously identified valid points
-    sel = full_gdf.query("VALID == 1", inplace=False).index.to_list()
+    sel = full_gdf.query("VALID == 1").index.to_list()
     full_geom = full_gdf.iloc[sel, full_gdf.columns.get_loc(full_gdf.active_geometry_name)]
     full_gdf_crs = full_gdf.crs
     val_gdf = gpd.GeoDataFrame(data=full_tab.iloc[sel], geometry=full_geom, crs=full_gdf_crs)
@@ -136,7 +136,7 @@ def post_processing_result(pre_processing_results, assign_TASK4_DDFs_Result):
 
     # merge wsels to bldg attributes and format
     sel = wse_attr_map.query("PREP == 1").loc[:,"OUT"].to_list()
-    prep_tab = test_bldgred_tab.join(val_gdf.to_wkb().drop(columns=val_gdf.active_geometry_name).loc[:,sel], on="BID", lsuffix="_prep", rsuffix='_val')
+    prep_tab = test_bldgred_tab.merge(val_gdf.to_wkb().drop(columns=val_gdf.active_geometry_name).loc[:,sel], left_on="BID", right_index=True, how="left", suffixes=("_prep", "_val"))
     
     # sort to ensure proper order with VAL.SPDF@coords, then remove any extra field
     prep_tab = prep_tab.sort_values("sort")

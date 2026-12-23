@@ -17,10 +17,10 @@ def test_simulateDamageError6():
     
     csv_dict = {
         'Input_CSV': {
-            'in_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/simulateDamageError6_INPUT.csv"), float_precision='round_trip')
+            'in_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/input/simulateDamageError6_INPUT.csv"))
         },
         'Output_CSV':{
-            'out_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/simulateDamageError6_OUTPUT.csv"), float_precision='round_trip')
+            'out_tab':pd.read_csv(path.join(working_dir,"_data/TEST_CALC/output/simulateDamageError6_OUTPUT.csv"))
 
         }
     }

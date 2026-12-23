@@ -174,13 +174,13 @@ def test_verify_heatmap_tif(inputs_obj, test_datasets):
 
         with rasterio.open(output_data_path, 'r') as ras:
             output_hm_vals = ras.read(1)
-            output_hm_ul_xy = ras.transform * (0,0)
-            output_hm_lr_xy = ras.transform * (ras.width, ras.height)
+            output_hm_ul_xy = ras.transform @ (0,0)
+            output_hm_lr_xy = ras.transform @ (ras.width, ras.height)
         
         with rasterio.open(test_data_path, 'r') as ras:
             test_hm_vals = ras.read(1)
-            test_hm_ul_xy = ras.transform * (0,0)
-            test_hm_lr_xy = ras.transform * (ras.width, ras.height)
+            test_hm_ul_xy = ras.transform @ (0,0)
+            test_hm_lr_xy = ras.transform @ (ras.width, ras.height)
         
         ul_xy_chk = output_hm_ul_xy == test_hm_ul_xy
         lr_xy_chk = output_hm_lr_xy == test_hm_lr_xy

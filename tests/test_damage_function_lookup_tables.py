@@ -247,9 +247,9 @@ def sample_structures():
 #         )
 #         matched_row = df_lookup[mask]
 #         if not matched_row.empty:
-#             sample_structures.at[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
+#             sample_structures.loc[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
 #         else:
-#             sample_structures.at[idx, 'damage_function_id'] = None
+#             sample_structures.loc[idx, 'damage_function_id'] = None
 
 #     # validate the assigned damage function IDs
 #     # Convert to float64 to handle None/NaN consistently
@@ -282,9 +282,9 @@ def test_lookup_table_generation_contents(sample_structures):
         )
         matched_row = df_lookup[mask]
         if not matched_row.empty:
-            sample_structures.at[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
+            sample_structures.loc[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
         else:
-            sample_structures.at[idx, 'damage_function_id'] = None
+            sample_structures.loc[idx, 'damage_function_id'] = None
 
     # validate the assigned damage function IDs
     # Convert to float64 to handle None/NaN consistently
@@ -312,9 +312,9 @@ def test_lookup_table_generation_inventory(sample_structures):
         )
         matched_row = df_lookup[mask]
         if not matched_row.empty:
-            sample_structures.at[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
+            sample_structures.loc[idx, 'damage_function_id'] = matched_row['damage_function_id'].values[0]
         else:
-            sample_structures.at[idx, 'damage_function_id'] = None
+            sample_structures.loc[idx, 'damage_function_id'] = None
 
     # validate the assigned damage function IDs
     # Convert to float64 to handle None/NaN consistently
