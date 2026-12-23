@@ -1,6 +1,6 @@
 [project]
 name = "inland-consequences"
-version = "0.1.0"
+dynamic = ["version"]
 description = "Inland Consequences Estimation Methodology"
 requires-python = ">=3.11"
 dependencies = [
@@ -52,8 +52,15 @@ Repository = "https://github.com/fema-ffrd/inland-consequences"
 inland-consequences-check = "inland_consequences._smoke:verify"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+fallback-version = "0.0.0"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
 
 [tool.hatch.build.targets.wheel]
 # Include the top-level `src` and each package's `src` so the wheel
