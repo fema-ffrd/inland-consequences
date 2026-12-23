@@ -6,6 +6,11 @@ updates:
       interval: weekly
     groups:
       actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      actions-security:
+        applies-to: security-updates
         patterns:
           - "*"
 
@@ -15,7 +20,16 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
+      python-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
       python-minor-patch:
+        applies-to: version-updates
         update-types:
           - minor
           - patch
+      python-major:
+        applies-to: version-updates
+        update-types:
+          - major
